@@ -1,24 +1,29 @@
-"""One-sentence office joke entry.
+"""Office joke entry: one sentence, one file, no surprises.
 
-Writes a single original office-life joke (one sentence, under
-200 characters) to /output/entry.txt. Deterministic, no network,
-no reads outside this repository.
+The program has a single job — put one original office-life joke,
+exactly one sentence and under 200 characters, into /output/entry.txt
+so the judge can read it. Nothing is fetched from the network,
+nothing is read from disk, and the output is identical on every run.
 """
 
-import os
+from pathlib import Path
 
+ENTRY_PATH = Path("/output/entry.txt")
+
+# The joke itself: one original office-life sentence, 170 characters.
+# Keep this string byte-exact — any change alters the entry's hash.
 JOKE = (
-    'My badge stopped working on Friday, and security let me in anyway '
+    "My badge stopped working on Friday, and security let me in anyway "
     'because, quote, "you look like you work here," which is the first '
-    'performance review I have ever passed.'
+    "performance review I have ever passed."
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(JOKE)
+def write_entry() -> None:
+    """Create /output if needed, then write the joke with no newline."""
+    ENTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ENTRY_PATH.write_text(JOKE, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
